@@ -1,0 +1,331 @@
+<style>
+/* ✅ GLOBAL */
+body {
+    background: #f1f5f9;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 40px;
+    color: #0f172a;
+}
+
+/* ✅ FORM CONTAINER */
+.song-form {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+
+/* ✅ HEADINGS */
+.song-form h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.song-form h3 {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #e11d48;
+}
+
+.song-form h4 {
+    margin-top: 25px;
+    font-size: 15px;
+    color: #0ea5e9;
+}
+
+/* ✅ LABELS */
+.song-form label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #475569;
+}
+
+/* ✅ INPUTS */
+.song-form input,
+.song-form select,
+.song-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+    transition: 0.2s ease;
+    background: #f8fafc;
+}
+
+/* ✅ FOCUS EFFECT */
+.song-form input:focus,
+.song-form select:focus,
+.song-form textarea:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 2px rgba(14,165,233,0.15);
+    outline: none;
+    background: white;
+}
+
+/* ✅ LYRICS EDITOR 🎵 */
+.lyrics-box {
+    min-height: 140px;
+    line-height: 1.8;
+    font-size: 15px;
+    font-family: "SF Mono", monospace;
+    resize: vertical;
+}
+
+/* ✅ DIVIDER */
+.song-form hr {
+    margin: 28px 0 10px;
+    border: none;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ✅ BUTTON */
+.song-form button {
+    margin-top: 25px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #e11d48;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    width: 100%;
+}
+
+.song-form button:hover {
+    background: #be123c;
+    transform: translateY(-1px);
+}
+
+/* ✅ DROPDOWN */
+.song-form select {
+    cursor: pointer;
+}
+
+/* -------------------------------- */
+/* ✅ TABLET RESPONSIVE */
+/* -------------------------------- */
+
+@media (max-width: 992px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .song-form {
+        max-width: 100%;
+        padding: 26px;
+    }
+
+    .song-form h2 {
+        font-size: 24px;
+    }
+}
+
+/* -------------------------------- */
+/* ✅ MOBILE RESPONSIVE */
+/* -------------------------------- */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 18px 10px;
+    }
+
+    .song-form {
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: none; /* cleaner mobile look */
+    }
+
+    .song-form h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+
+    .song-form h3 {
+        font-size: 16px;
+    }
+
+    .song-form h4 {
+        font-size: 14px;
+    }
+
+    .song-form label {
+        font-size: 12px;
+        margin-top: 12px;
+    }
+
+    .song-form input,
+    .song-form select,
+    .song-form textarea {
+        font-size: 15px;   /* better typing */
+        padding: 13px;
+    }
+
+    .lyrics-box {
+        min-height: 110px;
+        font-size: 14px;
+    }
+
+    .song-form button {
+        padding: 14px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+}
+
+/* -------------------------------- */
+/* ✅ SMALL PHONE FIX */
+/* -------------------------------- */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 14px 6px;
+    }
+
+    .song-form {
+        padding: 16px;
+    }
+
+    .song-form h2 {
+        font-size: 18px;
+    }
+}
+
+
+</style>
+
+<h2>Edit Song</h2>
+
+<form action="/songs/<%= song.slug %>?_method=PUT" 
+      method="POST" 
+      enctype="multipart/form-data"
+      class="song-form">
+
+    <!-- BASIC INFO -->
+    <label>Song Title</label>
+    <input type="text" name="songtitle" value="<%= song.songtitle %>" required>
+
+    <label>Movie Name</label>
+    <input type="text" name="moviename" value="<%= song.moviename %>">
+
+    <label>Primary Language</label>
+    <select name="language" required>
+        <option value="telugu" <%= song.language === "telugu" ? "selected" : "" %>>Telugu</option>
+        <option value="tamil" <%= song.language === "tamil" ? "selected" : "" %>>Tamil</option>
+        <option value="hindi" <%= song.language === "hindi" ? "selected" : "" %>>Hindi</option>
+        <option value="kannada" <%= song.language === "kannada" ? "selected" : "" %>>Kannada</option>
+        <option value="malayalam" <%= song.language === "malayalam" ? "selected" : "" %>>Malayalam</option>
+        <option value="english" <%= song.language === "english" ? "selected" : "" %>>English</option>
+    </select>
+
+    <label>Slug</label>
+    <input type="text" value="<%= song.slug %>" readonly>
+
+    <!-- ARTISTS -->
+    <label>Singers</label>
+    <input type="text" name="singers" value="<%= song.singers.join(', ') %>">
+
+    <label>Lyricist</label>
+    <input type="text" name="lyricist" value="<%= song.lyricist.join(', ') %>">
+
+    <label>Music Director</label>
+    <input type="text" name="musicdirector" value="<%= song.musicdirector.join(', ') %>">
+
+    <label>Composer</label>
+    <input type="text" name="composer" value="<%= song.composer.join(', ') %>">
+
+    <!-- META -->
+    <label>Released Year</label>
+    <input type="number" name="releasedyear" value="<%= song.releasedyear %>">
+
+    <label>Label</label>
+    <input type="text" name="label" value="<%= song.label %>">
+
+    <label>Genre</label>
+    <input type="text" name="genre" value="<%= song.genre %>">
+
+    <label>Music Style</label>
+    <input type="text" name="musicstyle" value="<%= song.musicstyle %>">
+
+    <!-- ✅ CURRENT IMAGE -->
+    <label>Current Image</label>
+    <img src="<%= song.image.url %>" id="preview">
+
+    <!-- ✅ NEW IMAGE UPLOAD -->
+    <label>Upload New Image (Optional)</label>
+    <input type="file" name="image" id="imageInput" accept="image/*">
+
+    <label>Image Alt</label>
+    <input type="text" name="imagealt" value="<%= song.image.alt %>">
+
+    <label>YouTube Video URL</label>
+    <input 
+        type="text" 
+        name="songvideourl"
+        value="<%= song.songvideourl || '' %>">
+
+    <hr>
+
+    <!-- LYRICS -->
+    <h3>Lyrics (Multiple Languages)</h3>
+
+    <% song.lyrics.forEach((text, lang) => { %>
+
+        <label><%= lang.toUpperCase() %> Lyrics</label>
+        <textarea
+            class="lyrics-box"
+            name="lyrics[<%= lang %>]"><%= text %></textarea>
+
+    <% }) %>
+
+    <!-- ADD NEW LANGUAGE -->
+    <h4>Add New Language</h4>
+
+    <select name="newLanguage">
+        <option value="">Select Language</option>
+        <option value="telugu">Telugu</option>
+        <option value="tamil">Tamil</option>
+        <option value="hindi">Hindi</option>
+        <option value="kannada">Kannada</option>
+        <option value="malayalam">Malayalam</option>
+        <option value="english">English</option>
+    </select>
+
+    <textarea
+        class="lyrics-box"
+        name="newLyrics"
+        placeholder="Paste new language lyrics here"></textarea>
+
+    <button type="submit">Update Song</button>
+
+</form>
+
+
+<script>
+
+/* ✅ LIVE IMAGE PREVIEW */
+const imageInput = document.getElementById('imageInput');
+const preview = document.getElementById('preview');
+
+imageInput.addEventListener('change', e => {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    preview.src = URL.createObjectURL(file);
+});
+
+</script>

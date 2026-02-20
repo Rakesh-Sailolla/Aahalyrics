@@ -1,0 +1,301 @@
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 0;
+    color: #111;
+}
+
+.page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* ✅ LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 40px;
+}
+
+/* ✅ GRID */
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+}
+
+/* ✅ CARD */
+.song-card {
+    border-radius: 6px;
+    overflow: hidden;
+    transition: 0.2s ease;
+}
+
+.song-card:hover {
+    transform: translateY(-3px);
+}
+
+.song-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.song-card h3 {
+    margin: 8px 0 2px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.song-card p {
+    margin: 0;
+    font-size: 12px;
+    color: #777;
+}
+
+/* ✅ LINKS */
+.song-card a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.song-card a:hover h3 {
+    color: #e11d48;
+}
+
+/* ✅ SEARCH HEADER */
+.search-header {
+    margin-bottom: 20px;
+}
+
+.search-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.search-header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #777;
+}
+
+/* ✅ EMPTY STATE */
+.empty-state {
+    padding: 25px;
+    border: 1px dashed #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* ✅ SIDEBAR */
+.sidebar h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* ✅ SIDEBAR SEARCH */
+.sidebar-search {
+    margin-bottom: 18px;
+}
+
+.sidebar-search form {
+    display: flex;
+    gap: 6px;
+}
+
+.sidebar-search input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.sidebar-search input:focus {
+    outline: none;
+    border-color: #e11d48;
+}
+
+.sidebar-search button {
+    padding: 8px 12px;
+    border: none;
+    background: #e11d48;
+    color: white;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sidebar-search button:hover {
+    background: #be123c;
+}
+
+.sidebar-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-item a {
+    display: flex;
+    text-decoration: none;
+    color: inherit;
+}
+
+.sidebar-item img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.sidebar-text {
+    margin-left: 10px;
+}
+
+.sidebar-text .title {
+    display: block;
+    font-size: 14px;
+    color: #111;
+}
+
+.sidebar-text .views {
+    display: block;
+    font-size: 11px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.sidebar-item a:hover .title {
+    color: #e11d48;
+}
+
+/* ✅ MOBILE */
+@media(max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<div class="page">
+
+    <div class="layout">
+
+        <!-- ✅ MAIN CONTENT -->
+        <div class="main">
+
+            <div class="search-header">
+                <h2>Search Results</h2>
+
+                <p>
+                    <%= songs.length %> results for 
+                    "<strong><%= q %></strong>"
+                </p>
+            </div>
+
+            <% if (songs.length === 0) { %>
+
+                <div class="empty-state">
+                    No songs found 😢
+                </div>
+
+            <% } else { %>
+
+                <div class="songs-grid">
+
+                    <% songs.forEach(song => { %>
+
+                        <div class="song-card">
+
+                            <a href="/songs/<%= song.slug %>">
+
+                                <img 
+                                    src="<%= song.image.url %>" 
+                                    alt="<%= song.image.alt %>"
+                                >
+
+                                <h3>
+                                    <%= song.songtitle %> Lyrics
+                                </h3>
+
+                                <p>
+                                    <i class="fa-solid fa-clapperboard"></i> 
+                                    <%= song.moviename %>
+                                </p>
+
+                            </a>
+
+                        </div>
+
+                    <% }) %>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+        <!-- ✅ SIDEBAR -->
+        <div class="sidebar">
+
+            <!-- ✅ SEARCH BAR -->
+            <div class="sidebar-search">
+                <form action="/search" method="GET">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        placeholder="Search songs..."
+                        required
+                    >
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+
+            <h3>Trending Songs</h3>
+
+            <% if (trending && trending.length) { %>
+
+                <% trending.forEach(song => { %>
+
+                    <div class="sidebar-item">
+
+                        <a href="/songs/<%= song.slug %>">
+
+                            <img 
+                                src="<%= song.image.url %>" 
+                                alt="<%= song.image.alt %>"
+                            >
+
+                            <div class="sidebar-text">
+
+                                <span class="title">
+                                    <%= song.songtitle %>
+                                </span>
+
+                                <span class="views">
+                                    <%= song.views %> Views
+                                </span>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                <% }) %>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</div>

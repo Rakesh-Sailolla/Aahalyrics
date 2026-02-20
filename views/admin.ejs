@@ -1,0 +1,268 @@
+<style>
+    <style>
+/* ✅ GLOBAL */
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0f172a;
+}
+
+/* ✅ LAYOUT */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+/* ✅ SIDEBAR */
+.sidebar {
+    background: #020617;
+    padding: 25px;
+    color: white;
+    border-right: 1px solid #1e293b;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.sidebar a:hover {
+    color: #38bdf8;
+}
+
+/* ✅ MAIN */
+.main {
+    background: #f8fafc;
+    padding: 25px;
+}
+
+/* ✅ HEADER */
+.admin-header {
+    background: white;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+/* ✅ SEARCH */
+.admin-header input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.admin-header input:focus {
+    border-color: #0ea5e9;
+    outline: none;
+}
+
+/* ✅ CONTENT */
+.admin-content h3 {
+    margin-bottom: 15px;
+}
+
+/* ✅ TABLE */
+.songs-table {
+    background: white;
+    border-radius: 10px;
+    padding: 10px 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+/* ✅ ROW */
+.song-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+    gap: 10px;
+}
+
+.song-row:last-child {
+    border-bottom: none;
+}
+
+/* ✅ INFO */
+.song-info span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* ✅ ACTIONS */
+.song-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.song-actions a {
+    font-size: 12px;
+    text-decoration: none;
+    color: #0ea5e9;
+}
+
+.song-actions a:hover {
+    text-decoration: underline;
+}
+
+/* ----------------------------- */
+/* ✅ TABLET (≤ 992px) */
+/* ----------------------------- */
+@media (max-width: 992px) {
+    .admin-layout {
+        grid-template-columns: 200px 1fr;
+    }
+}
+
+/* ----------------------------- */
+/* ✅ MOBILE (≤ 768px) */
+/* ----------------------------- */
+@media (max-width: 768px) {
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    /* Sidebar becomes top bar */
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 12px;
+    }
+
+    /* Song row stacks */
+    .song-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .song-actions {
+        margin-top: 6px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+}
+
+/* ----------------------------- */
+/* ✅ SMALL PHONES (≤ 480px) */
+/* ----------------------------- */
+@media (max-width: 480px) {
+
+    .sidebar nav {
+        gap: 12px;
+    }
+
+    .song-actions a {
+        font-size: 13px;
+    }
+}
+</style>
+</style>
+<div class="admin-layout">
+
+    <!-- ✅ SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>Admin Panel</h2>
+
+        <nav>
+            <a href="/songs" ><i class="fa-solid fa-fire"></i>Songs</a>
+            <a href="/songs/addlyrics"><i class="fa-solid fa-plus"></i> Add Song</a>
+            <a href="/trending"><i class="fa-solid fa-fire"></i> Trending</a>
+        </nav>
+
+    </aside>
+
+    <!-- ✅ MAIN -->
+    <main class="main">
+
+        <!-- ✅ HEADER -->
+        <header class="admin-header">
+
+            <input 
+                type="text" 
+                placeholder="Search songs..." 
+                id="searchBar">
+
+        </header>
+
+        <!-- ✅ CONTENT -->
+        <section class="admin-content">
+
+            <h3>All Songs</h3>
+
+            <div class="songs-table">
+
+                <% songs.forEach(song => { %>
+
+                    <div class="song-row">
+
+                        <div class="song-info">
+                            <strong><%= song.songtitle %></strong>
+                            <span><%= song.moviename || "Single Track" %></span>
+                        </div>
+
+                        <div class="song-actions">
+                            <a href="/songs/<%= song.slug %>">View</a>
+                            <a href="/songs/<%= song.slug %>/edit">Edit</a>
+                        </div>
+
+                    </div>
+
+                <% }) %>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script>
+const searchBar = document.getElementById("searchBar");
+
+searchBar.addEventListener("input", () => {
+
+    const term = searchBar.value.toLowerCase();
+
+    document.querySelectorAll(".song-row")
+        .forEach(row => {
+
+            const title = row.innerText.toLowerCase();
+
+            row.style.display = title.includes(term)
+                ? "flex"
+                : "none";
+        });
+});
+</script>

@@ -1,0 +1,517 @@
+<style>
+    /* ✅ GLOBAL RESET — VERY IMPORTANT */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #111;
+}
+
+/* ✅ PAGE */
+.page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+/* ✅ LAYOUT */
+.layout {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 40px;
+}
+
+/* ✅ SONG AREA */
+.song-area h1 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.song-meta-top {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+/* ✅ IMAGE */
+.song-area img {
+    width: 100%;
+    max-width: 620px;   /* ✅ smaller */
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 14px 0;
+}
+/* .song-area img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 14px 0;
+} */
+
+/* ✅ LANGUAGE BUTTONS */
+.language-buttons {
+    margin: 10px 0 6px;   /* 🔥 PERFECT CONTROL */
+}
+
+.lang-btn {
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    background: #f8f8f8;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 4px;
+    margin-right: 6px;
+    transition: 0.2s ease;
+}
+
+.lang-btn.active {
+    background: #e11d48;
+    color: white;
+    border-color: #e11d48;
+}
+
+.lang-btn:hover {
+    background: #e11d48;
+    color: white;
+}
+
+/* ✅ LYRICS */
+.lyrics-box {
+    margin-top: 4px;     /* 🔥 KILLS GAP */
+}
+
+.lyrics-text {
+    white-space: pre-wrap;
+    line-height: 1.85;
+    font-size: 16px;
+    color: #222;
+}
+
+/* ✅ VIDEO */
+.video-box {
+    margin: 18px 0;
+}
+
+.video-box iframe {
+    width: 100%;
+    height: 380px;
+    border-radius: 6px;
+}
+
+/* ✅ META DETAILS */
+.song-meta {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #555;
+}
+
+.song-meta p {
+    margin: 4px 0;
+}
+
+/* ✅ SIDEBAR */
+.sidebar h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.sidebar-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-item a {
+    display: flex;
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ✅ SIDEBAR IMAGE */
+.sidebar-item img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* ✅ SIDEBAR TEXT */
+.sidebar-text {
+    margin-left: 10px;
+}
+
+.sidebar-text .title {
+    font-size: 14px;
+}
+
+.sidebar-text .views {
+    font-size: 11px;
+    color: #777;
+    margin-top: 3px;
+    display: block;
+}
+
+.sidebar-item a:hover .title {
+    color: #e11d48;
+}
+.intro-box {
+    margin: 14px 0;
+    padding: 14px 16px;
+    background: #f8fafc;
+    border-left: 4px solid #e11d48;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #444;
+    border-radius: 6px;
+}
+
+.intro-box p {
+    margin-bottom: 6px;
+}
+
+.intro-box strong {
+    color: #111;
+}
+/* ✅ TOP BAR */
+.top-bar {
+    margin: 8px 0 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ✅ VIEWS */
+.top-bar .views {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* ✅ ACTIONS */
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ✅ BUTTONS */
+.edit-btn,
+.delete-btn {
+    padding: 5px 12px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: none;
+    color: white;
+    transition: 0.2s ease;
+}
+
+/* ✅ EDIT */
+.edit-btn {
+    background: #0ea5e9;
+}
+
+.edit-btn:hover {
+    background: #0284c7;
+}
+
+/* ✅ DELETE */
+.delete-btn {
+    background: #e11d48;
+}
+
+.delete-btn:hover {
+    background: #be123c;
+}
+
+
+/* ✅ MOBILE */
+@media(max-width: 768px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .video-box iframe {
+        height: 240px;
+    }
+
+}
+
+
+</style>
+
+<body>
+    <%
+function getEmbedUrl(url) {
+
+    if (!url) return "";
+
+    if (url.includes("embed")) return url;
+
+    if (url.includes("youtu.be")) {
+        return "https://www.youtube.com/embed/" + url.split("/").pop();
+    }
+
+    const match = url.match(/v=([^&]+)/);
+
+    if (match) {
+        return "https://www.youtube.com/embed/" + match[1];
+    }
+
+    return url;
+}
+%>
+
+
+<div class="page">
+
+    <div class="intro-box">
+
+    <p>
+
+        <%= song.songtitle.toUpperCase() %> LYRICS:
+
+        The song "<%= song.songtitle %>" 
+
+        <% if(song.moviename) { %>
+            is featured in the film "<%= song.moviename %>" 
+        <% } else { %>
+            is a popular track 
+        <% } %>
+
+        <% if(song.singers.length) { %>
+            and is beautifully performed by <%= song.singers.join(", ") %>.
+        <% } %>
+
+        <% if(song.musicdirector.length) { %>
+            The music for this song is composed by <%= song.musicdirector.join(", ") %>,
+        <% } %>
+
+        <% if(song.lyricist.length) { %>
+            while the lyrics are thoughtfully written by <%= song.lyricist.join(", ") %>.
+        <% } %>
+
+        <% if(song.genre) { %>
+            "<%= song.songtitle %>" belongs to the <%= song.genre %> genre,
+        <% } %>
+
+        <% if(song.musicstyle) { %>
+            delivering a <%= song.musicstyle %> musical experience
+        <% } %>
+
+        that resonates with listeners.
+
+        <% if(song.releasedyear) { %>
+            The song was released in <%= song.releasedyear %>
+        <% } %>
+
+        <% if(song.label) { %>
+            under the label <%= song.label %>.
+        <% } %>
+
+    </p>
+
+    <p>
+
+        Below, you can explore "<%= song.songtitle %>" lyrics in multiple languages, 
+        along with the official music video and complete song details.
+
+    </p>
+
+</div>
+
+
+    <div class="layout">
+
+        <!-- ✅ LEFT → SONG CONTENT -->
+        <div class="song-area">
+
+            <h1><%= song.songtitle %> Lyrics</h1>
+
+            <% if(song.moviename) { %>
+                <div class="song-meta-top">
+                  <i class="fa-solid fa-clapperboard"></i>   Movie: <%= song.moviename %>
+                </div>
+            <% } %>
+
+            <img src="<%= song.image.url %>" 
+                 alt="<%= song.image.alt %>">
+
+            <!-- ✅ Language Buttons -->
+            <div class="language-buttons">
+
+                <% const firstLang = song.lyrics.keys().next().value; %>
+
+                <% song.lyrics.forEach((value, key) => { %>
+
+                    <button 
+                        class="lang-btn <%= key === firstLang ? 'active' : '' %>"
+                        onclick="switchLyrics('<%= key %>')">
+
+                        <%= key.toUpperCase() %>
+
+                    </button>
+
+                <% }) %>
+
+            </div>
+
+            <!-- ✅ Lyrics -->
+           <div class="lyrics-box">
+
+    <% song.lyrics.forEach((value, key) => { %>
+
+        <div 
+            class="lyrics-text"
+            id="lyrics-<%= key %>"
+            style="display:<%= key === firstLang ? 'block' : 'none' %>;">
+<%= value %>
+        </div>
+
+    <% }) %>
+
+</div>
+
+
+            <!-- ✅ Video -->
+            <% if(song.songvideourl) { %>
+
+                <div class="video-box">
+                    <iframe 
+                         src="<%= getEmbedUrl(song.songvideourl) %>"
+
+\                        frameborder="0"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+            <% } %>
+
+            <!-- ✅ META -->
+             <b><%= song.songtitle %> Song Credits:</b>
+            <div class="song-meta">
+
+                <% if(song.singers.length) { %>
+                    <p><strong>Singers:</strong> <%= song.singers.join(", ") %></p>
+                <% } %>
+
+                <% if(song.lyricist.length) { %>
+                    <p><strong>Lyricist:</strong> <%= song.lyricist.join(", ") %></p>
+                <% } %>
+
+                <% if(song.musicdirector.length) { %>
+                    <p><strong>Music Director:</strong> <%= song.musicdirector.join(", ") %></p>
+                <% } %>
+
+                <% if(song.composer.length) { %>
+                    <p><strong>Composer:</strong> <%= song.composer.join(", ") %></p>
+                <% } %>
+
+                <% if(song.genre) { %>
+                    <p><strong>Genre:</strong> <%= song.genre %></p>
+                <% } %>
+
+                <% if(song.releasedyear) { %>
+                    <p><strong>Year:</strong> <%= song.releasedyear %></p>
+                <% } %>
+                <% if(song.label) { %>
+                    <p><strong>label:</strong> <%= song.label %></p>
+                <% } %>
+
+            </div>
+
+        </div>
+
+        <!-- ✅ RIGHT → TRENDING -->
+        <div class="sidebar">
+
+            <h3> Trending Songs</h3>
+
+            <% trending.forEach(song => { %>
+
+                <div class="sidebar-item">
+
+                    <a href="/songs/<%= song.slug %>">
+
+                        <img src="<%= song.image.url %>" 
+                             alt="<%= song.image.alt %>">
+
+                        <div class="sidebar-text">
+
+                            <span class="title">
+                                <%= song.songtitle %>
+                            </span>
+
+                            <span class="views">
+                                 <%= song.views %> Views
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+  <div class="top-bar">
+
+    <div class="views" style="color: #be123c;">
+         <%= song.views || 0 %> Views
+    </div>
+
+    <% if (isAdmin) { %>
+
+        <div class="actions">
+
+            <a href="/songs/<%= song.slug %>/edit" class="edit-btn">
+                Edit
+            </a>
+
+            <form action="/songs/<%= song.slug %>?_method=DELETE" method="POST">
+                <button type="submit" class="delete-btn">
+                    Delete
+                </button>
+            </form>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+function switchLyrics(language) {
+
+    document.querySelectorAll('[id^="lyrics-"]')
+        .forEach(el => el.style.display = 'none');
+
+    document.querySelectorAll('.lang-btn')
+        .forEach(btn => btn.classList.remove('active'));
+
+    document.getElementById(`lyrics-${language}`).style.display = 'block';
+    document.querySelector(`[onclick="switchLyrics('${language}')"]`)
+        .classList.add('active');
+}
+
+</script>
+
+
+</body>

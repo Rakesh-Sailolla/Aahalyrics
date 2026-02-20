@@ -1,0 +1,120 @@
+<style>
+
+/* ✅ PAGE WRAPPER (Navbar Safe 😏🔥) */
+.admin-login-page {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ✅ CARD */
+.admin-login-card {
+    width: 360px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+/* ✅ TITLE */
+.admin-login-card h2 {
+    font-size: 22px;
+    margin-bottom: 6px;
+    color: #0f172a;
+}
+
+.admin-login-card p {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+/* ✅ INPUT GROUP */
+.input-group {
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #475569;
+}
+
+/* ✅ INPUT */
+.input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: white;
+    font-size: 13px;
+    outline: none;
+    transition: 0.15s ease;
+}
+
+.input-group input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 1px rgba(14,165,233,0.15);
+}
+
+/* ✅ BUTTON */
+.login-btn {
+    width: 100%;
+    padding: 11px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(15,23,42,0.18);
+}
+
+/* ✅ FOOTER */
+.login-footer {
+    margin-top: 14px;
+    font-size: 11px;
+    text-align: center;
+    color: #64748b;
+}
+
+</style>
+
+<div class="admin-login-page">
+
+    <form method="POST" action="/admin/login" class="admin-login-card">
+
+        <h2>Admin Access </h2>
+        <p>Restricted control panel</p>
+
+        <div class="input-group">
+            <label>Username</label>
+            <input name="username" required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button class="login-btn">Login</button>
+
+        <div class="login-footer">
+            Secure Admin Panel
+        </div>
+
+    </form>
+
+</div>

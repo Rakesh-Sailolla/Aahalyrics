@@ -1,0 +1,256 @@
+<style>
+
+/* ✅ PAGE */
+.add-song-page {
+    padding: 40px 20px;
+    background: #f1f5f9;
+    min-height: calc(100vh - 60px);
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ✅ CARD */
+.add-song-page .song-form {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 15px 40px rgba(15,23,42,0.06);
+}
+
+/* ✅ TITLE */
+.add-song-page h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+    color: #0f172a;
+}
+
+/* ✅ LABELS */
+.add-song-page label {
+    display: block;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #475569;
+}
+
+/* ✅ INPUTS */
+.add-song-page input,
+.add-song-page textarea,
+.add-song-page select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 13px;
+    outline: none;
+    transition: 0.15s ease;
+}
+
+/* ✅ FOCUS */
+.add-song-page input:focus,
+.add-song-page textarea:focus,
+.add-song-page select:focus {
+    border-color: #0ea5e9;
+    background: white;
+    box-shadow: 0 0 0 1px rgba(14,165,233,0.12);
+}
+
+/* 🔥 LYRICS */
+.add-song-page .lyrics-box {
+    min-height: 130px;
+    resize: vertical;
+    line-height: 1.7;
+    font-family: "SF Mono", monospace;
+}
+
+/* ✅ BUTTON */
+.add-song-page button {
+    margin-top: 24px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #0f172a;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.add-song-page button:hover {
+    background: #020617;
+}
+
+/* ✅ IMAGE PREVIEW */
+#preview {
+    display: none;
+    margin-top: 10px;
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+/* ----------------------------- */
+/* ✅ MOBILE */
+/* ----------------------------- */
+
+@media (max-width: 768px) {
+
+    .add-song-page {
+        padding: 20px 10px;
+    }
+
+    .add-song-page .song-form {
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: none;
+    }
+
+    .add-song-page input,
+    .add-song-page textarea,
+    .add-song-page select {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .add-song-page button {
+        padding: 14px;
+        font-size: 14px;
+    }
+}
+
+</style>
+
+
+<div class="add-song-page">
+
+<h2>Add Song</h2>
+
+<form action="/songs/addlyrics" method="POST" enctype="multipart/form-data" class="song-form">
+
+    <label>Song Title</label>
+    <input type="text" name="songtitle" id="title" required>
+
+    <label>Movie Name</label>
+    <input type="text" name="moviename">
+
+    <label>Slug</label>
+    <input type="text" name="slug" id="slug" readonly required>
+
+    <label>Primary Language</label>
+    <select name="language" required>
+        <option value="">Select Language</option>
+        <option value="telugu">Telugu</option>
+        <option value="english">English</option>
+        <option value="hindi">Hindi</option>
+        <option value="tamil">Tamil</option>
+        <option value="kannada">Kannada</option>
+        <option value="malayalam">Malayalam</option>
+    </select>
+
+    <label>Singers (comma separated)</label>
+    <input type="text" name="singers">
+
+    <label>Lyricist (comma separated)</label>
+    <input type="text" name="lyricist">
+
+    <label>Music Director (comma separated)</label>
+    <input type="text" name="musicdirector">
+
+    <label>Composer (comma separated)</label>
+    <input type="text" name="composer">
+
+    <label>Released Year</label>
+    <input type="number" name="releasedyear">
+
+    <label>Label</label>
+    <input type="text" name="label">
+
+    <label>Genre</label>
+    <input type="text" name="genre">
+
+    <label>Music Style</label>
+    <input type="text" name="musicstyle">
+
+    <!-- ✅ CLOUDINARY IMAGE -->
+    <label>Upload Image</label>
+    <input type="file" name="image" id="imageInput" accept="image/*" required>
+
+    <img id="preview">
+
+    <label>Image Alt</label>
+    <input type="text" name="imagealt">
+
+    <label>YouTube Video URL</label>
+    <input type="text" name="songvideourl">
+
+    <h3 style="margin-top:25px;">Lyrics</h3>
+
+    <label>Telugu Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[telugu]"></textarea>
+
+    <label>English Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[english]"></textarea>
+
+    <label>Hindi Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[hindi]"></textarea>
+
+    <label>Tamil Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[tamil]"></textarea>
+
+    <label>Kannada Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[kannada]"></textarea>
+
+    <label>Malayalam Lyrics</label>
+    <textarea class="lyrics-box" name="lyrics[malayalam]"></textarea>
+
+    <button type="submit">Save Song</button>
+
+</form>
+
+</div>
+
+
+<script>
+
+/* ✅ IMAGE PREVIEW */
+const imageInput = document.getElementById('imageInput');
+const preview = document.getElementById('preview');
+
+imageInput.addEventListener('change', e => {
+
+   const file = e.target.files[0];
+
+   if (!file) {
+      preview.style.display = "none";
+      return;
+   }
+
+   preview.src = URL.createObjectURL(file);
+   preview.style.display = "block";
+});
+
+/* ✅ SLUG AUTO */
+const titleInput = document.getElementById('title');
+const slugInput = document.getElementById('slug');
+
+titleInput.addEventListener('input', e => {
+
+  const slug = e.target.value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+  slugInput.value = slug;
+});
+
+</script>

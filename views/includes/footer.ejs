@@ -1,0 +1,189 @@
+<style>
+    /* ✅ FOOTER BASE */
+footer {
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 60px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ✅ CONTAINER */
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px 24px;
+}
+
+/* ✅ TOP SECTION */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* ✅ BRAND */
+.footer-brand h2 {
+    font-size: 20px;
+    margin: 0;
+    color: #0f172a;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 6px;
+    line-height: 1.6;
+    max-width: 420px;
+}
+
+/* ✅ LINKS */
+.footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    text-decoration: none;
+    font-size: 13px;
+    color: #475569;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.footer-links a:hover {
+    color: #0f172a;
+}
+
+/* ✅ DIVIDER */
+.footer-divider {
+    border-top: 1px solid #f1f5f9;
+    margin: 28px 0 16px;
+}
+
+/* ✅ BOTTOM */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94a3b8;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ----------------------------- */
+/* ✅ TABLET */
+/* ----------------------------- */
+
+@media (max-width: 992px) {
+
+    .footer-top {
+        gap: 30px;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+}
+
+/* ----------------------------- */
+/* ✅ MOBILE */
+/* ----------------------------- */
+
+@media (max-width: 768px) {
+
+    footer {
+        margin-top: 45px;
+    }
+
+    .footer-container {
+        padding: 28px 14px 20px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+    }
+
+    .footer-brand h2 {
+        font-size: 18px;
+    }
+
+    .footer-brand p {
+        font-size: 13px;
+    }
+
+    .footer-links {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .footer-links a {
+        font-size: 13px;
+    }
+
+    .footer-divider {
+        margin: 22px 0 12px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        font-size: 11px;
+        gap: 6px;
+    }
+}
+
+/* ----------------------------- */
+/* ✅ SMALL PHONES */
+/* ----------------------------- */
+
+@media (max-width: 480px) {
+
+    .footer-links {
+        gap: 10px;
+    }
+
+    .footer-brand p {
+        font-size: 12px;
+    }
+}
+
+</style>
+<footer>
+    <div class="footer-container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+                <h2>Aahalyrics</h2>
+                <p>
+                    Aahalyrics provides accurate song lyrics, music videos, and song details 
+                    across multiple languages for music lovers.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="/about">About Us</a>
+                <a href="/contact">Contact</a>
+                <a href="/privacy-policy">Privacy Policy</a>
+                <a href="/terms">Terms & Conditions</a>
+                <a href="/disclaimer">Disclaimer</a>
+                <a href="/dmca">DMCA</a>
+            </div>
+
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-bottom">
+            <span>&copy<%= new Date().getFullYear() %> Aahalyrics. All rights reserved.</span>
+            <span>Made for music lovers &#10084 </span>
+        </div>
+
+    </div>
+</footer>
